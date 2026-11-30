@@ -6,8 +6,10 @@ export default function LogoutPage() {
     const navigate = useNavigate();
 
     useEffect(() => {
+        // Supabase 로그아웃
         supabase.auth.signOut();
 
+        // 3초 후 로그인 페이지로 이동
         const timeout = setTimeout(
             () => navigate("/login", { replace: true }),
             3000,
