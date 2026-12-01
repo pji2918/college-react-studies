@@ -72,6 +72,9 @@ importers:
       globals:
         specifier: ^17.14.0
         version: 17.14.0
+      react-devtools-cdt-mcp:
+        specifier: ^0.1.0
+        version: 0.1.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -1113,6 +1116,9 @@ packages:
   qified@0.10.1:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
+
+  react-devtools-cdt-mcp@0.1.0:
+    resolution: {integrity: sha512-ruEhlMq+iTNl5uAIIUXfuKwbfLqADwE2BogM7mk7PtwE2FCTC5/rzu86YmWlCgKz5DjELre5AL6597y96/ziFQ==}
 
   react-dom@19.3.1:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
@@ -2256,6 +2262,8 @@ snapshots:
   qified@0.10.1:
     dependencies:
       hookified: 2.2.0
+
+  react-devtools-cdt-mcp@0.1.0: {}
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:
