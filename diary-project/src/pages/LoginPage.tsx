@@ -39,26 +39,22 @@ async function handleSubmit(
         const { error } = await supabase.auth.signInWithPassword(credentials);
         if (error) {
             // 실패 시 로깅 후 오류 상태 활성화, 메시지 표시.
-            console.warn(error.code);
-            if (error.code === "invalid_credentials") {
-                return {
-                    ok: false,
-                    error: error.code,
-                };
-            }
+            console.error(error.code);
+            return {
+                ok: false,
+                error: error.code,
+            };
         }
     } else {
         // Supabase 회원가입 시도
         const { error } = await supabase.auth.signUp(credentials);
         if (error) {
             // 실패 시 로깅 후 오류 상태 활성화, 메시지 표시.
-            console.warn(error.code);
-            if (error.code === "user_already_exists") {
-                return {
-                    ok: false,
-                    error: error.code,
-                };
-            }
+            console.error(error.code);
+            return {
+                ok: false,
+                error: error.code,
+            };
         }
     }
     return { ok: true };

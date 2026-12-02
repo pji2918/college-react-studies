@@ -26,6 +26,13 @@ export default function LoginErrorMessage({ error }: ErrorProp) {
                 </div>
             );
         }
+        case "signup_disabled": {
+            return (
+                <div className={errorBoxClasses}>
+                    지금은 신규 가입을 받지 않고 있습니다.
+                </div>
+            );
+        }
         default: {
             return (
                 <div className={errorBoxClasses}>

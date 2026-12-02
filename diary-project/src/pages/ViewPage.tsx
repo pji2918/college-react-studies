@@ -32,12 +32,10 @@ export default function ViewPage() {
             }
             try {
                 if (!user) {
-                    console.warn("401");
                     navigate("/login");
                     return;
                 }
                 if (!id || !Number.isSafeInteger(Number(id.trim()))) {
-                    console.warn(`400: ${id}`);
                     return;
                 }
 
@@ -50,7 +48,6 @@ export default function ViewPage() {
                     .single();
 
                 if (!query.data || query.data.author !== user.id) {
-                    console.warn("404 || 403");
                     return;
                 }
 

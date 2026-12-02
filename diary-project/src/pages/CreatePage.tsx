@@ -55,7 +55,7 @@ async function Submit(
         .single();
 
     if (query.error || !query.data) {
-        console.warn(query.error);
+        console.error(query.error);
         return fail("알 수 없는 오류");
     }
 
