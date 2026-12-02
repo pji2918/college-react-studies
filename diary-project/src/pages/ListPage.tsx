@@ -34,13 +34,13 @@ export default function ListPage() {
         <main className="flex flex-col justify-center items-center h-full gap-6">
             <h1 className="text-5xl font-bold">일기 보기</h1>
 
-            <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+            <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 w-3/4">
                 <table className="table text-center">
                     <thead>
                         <tr>
                             <th>번호</th>
                             <th>제목</th>
-                            <th>작성일</th>
+                            <th className="max-sm:hidden">작성일</th>
                         </tr>
                     </thead>
                     <tbody>

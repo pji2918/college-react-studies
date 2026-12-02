@@ -20,7 +20,7 @@ export default function DiaryListEntry({
         >
             <th>{id}</th>
             <td>{title}</td>
-            <td>
+            <td className="max-sm:hidden">
                 {Temporal.Instant.from(created_at).toLocaleString(
                     Intl.DateTimeFormat().resolvedOptions().locale,
                     {

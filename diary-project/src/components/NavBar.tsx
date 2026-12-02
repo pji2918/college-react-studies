@@ -33,7 +33,7 @@ export default function NavBar() {
                                                 계정
                                             </span>
                                         </summary>
-                                        <ul className="bg-base-100 rounded-t-none p-2 w-64">
+                                        <ul className="bg-base-100 rounded-t-none p-2 inset-e-0">
                                             <li>
                                                 <Link to="/logout">
                                                     로그아웃
