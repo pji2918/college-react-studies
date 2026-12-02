@@ -4,7 +4,7 @@ import { type User } from "@supabase/supabase-js";
 import CreateErrorMessage from "../components/CreateErrorMessage";
 import { useFormStatus } from "react-dom";
 import { SessionContext } from "../contexts/context";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 
 type FormState = {
     ok?: boolean;
@@ -65,6 +65,7 @@ async function Submit(
 export default function CreatePage() {
     const { user, ready } = useContext(SessionContext);
     const navigate = useNavigate();
+    const [params] = useSearchParams();
 
     useEffect(() => {
         if (ready && !user) {
@@ -74,7 +75,7 @@ export default function CreatePage() {
 
     const [state, formAction] = useActionState(
         (prev: FormState, formData: FormData) => Submit(user, prev, formData),
-        { value: { title: "", content: "" } },
+        { value: { title: params.get("title") ?? "", content: "" } },
     );
 
     useEffect(() => {
