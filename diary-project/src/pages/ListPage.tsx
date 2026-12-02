@@ -4,15 +4,7 @@ import { supabase } from "../lib/supabase";
 import type { User } from "@supabase/auth-js";
 import { useNavigate } from "react-router";
 import DiaryListEntry from "../components/DiaryListEntry";
-
-type Diary = {
-    author: string;
-    content: string;
-    created_at: string;
-    id: number;
-    title: string;
-    weather: string | null;
-};
+import type { Diary } from "../types/diary";
 
 export default function ListPage() {
     const { ready, user } = useContext(SessionContext);

@@ -8,6 +8,7 @@ import CreatePage from "./pages/CreatePage";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { SessionProvider } from "./contexts/provider";
 import ListPage from "./pages/ListPage";
+import ViewPage from "./pages/ViewPage";
 
 export default function App() {
     return (
@@ -20,7 +21,7 @@ export default function App() {
                         <Route path="logout" element={<LogoutPage />} />
                         <Route path="diaries" element={<ListPage />} />
                         <Route path="diary" element={<CreatePage />} />
-                        <Route path="diary/:id" element={<></>} />
+                        <Route path="diary/:id" element={<ViewPage />} />
                         <Route path="*" element={<NotFound />} />
                     </Route>
                 </Routes>
