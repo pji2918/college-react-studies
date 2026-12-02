@@ -78,11 +78,11 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="flex items-center justify-center h-dvh bg-sky-100">
+        <main className="flex items-center justify-center h-dvh bg-sky-100 dark:bg-sky-950">
             {/* 로그인 폼 */}
             <form
                 action={formAction}
-                className="md:card max-md:w-full max-md:h-full bg-white shadow-sm min-w-96 min-h-96 p-5"
+                className="md:card max-md:w-full max-md:h-full bg-base-100 shadow-sm min-w-96 min-h-96 p-5"
             >
                 <input type="hidden" name="pageType" value={pageType} />
                 <div className="card-body flex flex-col gap-5 justify-center items-center">
