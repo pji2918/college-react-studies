@@ -44,13 +44,21 @@ export default function ListPage() {
                         </tr>
                     </thead>
                     <tbody>
-                        {diaries.map((value) => (
-                            <DiaryListEntry
-                                key={value.id}
-                                navigate={navigate}
-                                {...value}
-                            />
-                        ))}
+                        {!ready || !diaries ? (
+                            <tr className="hover:cursor-pointer hover:bg-base-200 transition-colors">
+                                <th className="skeleton"></th>
+                                <td className="skeleton"></td>
+                                <td className="skeleton max-sm:hidden"></td>
+                            </tr>
+                        ) : (
+                            diaries.map((value) => (
+                                <DiaryListEntry
+                                    key={value.id}
+                                    navigate={navigate}
+                                    {...value}
+                                />
+                            ))
+                        )}
                     </tbody>
                 </table>
             </div>
