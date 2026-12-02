@@ -53,7 +53,7 @@ export default function ListPage() {
                     <tbody>
                         {diaries.map((value) => (
                             <tr
-                                className="hover:cursor-pointer"
+                                className="hover:cursor-pointer hover:bg-base-200 transition-colors"
                                 onClick={() => navigate(`/diary/${value.id}`)}
                             >
                                 <th>{value.id}</th>
@@ -72,7 +72,6 @@ export default function ListPage() {
                                             hour12: true,
                                             hour: "2-digit",
                                             minute: "2-digit",
-                                            hourCycle: "h11",
                                         },
                                     )}
                                 </td>
