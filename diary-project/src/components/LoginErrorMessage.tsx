@@ -1,17 +1,17 @@
 import type { ErrorCode } from "@supabase/auth-js/src/lib/error-codes";
 
 export type ErrorProp = {
-    error: ErrorCode | undefined;
+    error: ErrorCode | string;
 };
 
-export default function ErrorMessage({ error }: ErrorProp) {
-    if (!error) {
-        return null;
-    }
-
+export default function LoginErrorMessage({ error }: ErrorProp) {
     const errorBoxClasses =
         "w-full alert alert-error alert-soft alert-vertical";
+
     switch (error) {
+        case "이메일과 비밀번호는 필수 필드입니다.": {
+            return <div className={errorBoxClasses}>{error}</div>;
+        }
         case "invalid_credentials": {
             return (
                 <div className={errorBoxClasses}>

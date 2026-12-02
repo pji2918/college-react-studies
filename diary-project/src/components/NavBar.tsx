@@ -16,10 +16,10 @@ export default function NavBar() {
                 <div className="flex-none">
                     <ul className="menu menu-horizontal px-1">
                         <li>
-                            <a>보기</a>
+                            <Link to="/diary">보기</Link>
                         </li>
                         <li>
-                            <a>작성</a>
+                            <Link to="/diary">작성</Link>
                         </li>
                         <li>
                             {user ? (

@@ -11,7 +11,7 @@ export default function LogoutPage() {
 
         // 3초 후 로그인 페이지로 이동
         const timeout = setTimeout(
-            () => navigate("/login", { replace: true }),
+            () => navigate("/", { replace: true }),
             3000,
         );
         return () => clearTimeout(timeout);
@@ -24,7 +24,7 @@ export default function LogoutPage() {
                     <h1 className="card-title text-3xl font-bold">
                         로그아웃되었습니다.
                     </h1>
-                    <p>3초 후 로그인 페이지로 이동합니다.</p>
+                    <p>3초 후 메인 페이지로 이동합니다.</p>
                 </div>
             </form>
         </main>

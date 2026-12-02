@@ -23,8 +23,9 @@ export default function MainPage() {
         );
     } else {
         return (
-            <main>
-                you are the {user.email}! <Link to="/logout">Sign out</Link>
+            <main className="flex flex-col gap-8 justify-center items-center text-center h-full">
+                <p>you are the {user.email}!</p>
+                <Link to="/logout">Sign out</Link>
             </main>
         );
     }
