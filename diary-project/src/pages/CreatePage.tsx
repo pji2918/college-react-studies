@@ -10,6 +10,7 @@ type FormState = {
     ok?: boolean;
     error?: string;
     value?: {
+        id?: number;
         title: string;
         content: string;
     };
@@ -49,14 +50,16 @@ async function Submit(
     const query = await supabase
         .schema("diary")
         .from("diaries")
-        .insert({ title, content, author: user.id });
+        .insert({ title, content, author: user.id })
+        .select()
+        .single();
 
-    if (query.error) {
+    if (query.error || !query.data) {
         console.warn(query.error);
         return fail("알 수 없는 오류");
     }
 
-    return { ok: true };
+    return { ok: true, value: { id: query.data.id, title, content } };
 }
 
 export default function CreatePage() {
@@ -73,6 +76,12 @@ export default function CreatePage() {
         (prev: FormState, formData: FormData) => Submit(user, prev, formData),
         { value: { title: "", content: "" } },
     );
+
+    useEffect(() => {
+        if (state.value && state.value.id) {
+            navigate(`/diary/${state.value.id}`);
+        }
+    }, [navigate, state]);
 
     return (
         <main className="flex flex-col justify-center items-center h-full gap-6">

@@ -68,12 +68,12 @@ export default function LoginPage() {
     const [pageType, setPageType] = useState<PageType>("login");
     const loginRegisterText = pageType === "login" ? "로그인" : "회원가입";
     const navigate = useNavigate();
-    const { user } = useContext(SessionContext);
+    const { ready, user } = useContext(SessionContext);
 
     const [state, formAction] = useActionState(handleSubmit, {});
 
     // 로그인되어 있으면 메인으로 이동
-    if (user) {
+    if (ready && user) {
         navigate("/");
     }
 
