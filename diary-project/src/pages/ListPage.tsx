@@ -3,6 +3,7 @@ import { SessionContext } from "../contexts/context";
 import { supabase } from "../lib/supabase";
 import type { User } from "@supabase/auth-js";
 import { useNavigate } from "react-router";
+import DiaryListEntry from "../components/DiaryListEntry";
 
 type Diary = {
     author: string;
@@ -52,30 +53,11 @@ export default function ListPage() {
                     </thead>
                     <tbody>
                         {diaries.map((value) => (
-                            <tr
-                                className="hover:cursor-pointer hover:bg-base-200 transition-colors"
-                                onClick={() => navigate(`/diary/${value.id}`)}
-                            >
-                                <th>{value.id}</th>
-                                <td>{value.title}</td>
-                                <td>
-                                    {Temporal.Instant.from(
-                                        value.created_at,
-                                    ).toLocaleString(
-                                        Intl.DateTimeFormat().resolvedOptions()
-                                            .locale,
-                                        {
-                                            year: "numeric",
-                                            month: "2-digit",
-                                            day: "2-digit",
-                                            weekday: "short",
-                                            hour12: true,
-                                            hour: "2-digit",
-                                            minute: "2-digit",
-                                        },
-                                    )}
-                                </td>
-                            </tr>
+                            <DiaryListEntry
+                                key={value.id}
+                                navigate={navigate}
+                                {...value}
+                            />
                         ))}
                     </tbody>
                 </table>
