@@ -44,6 +44,7 @@ export default function ViewPage() {
                     .from("diaries")
                     .select()
                     .eq("id", Number(id.trim()))
+                    .eq("author", user.id)
                     .limit(1)
                     .single();
 
