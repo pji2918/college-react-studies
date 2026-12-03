@@ -1,7 +1,7 @@
 import { useActionState, useContext, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import { type User } from "@supabase/supabase-js";
-import CreateErrorMessage from "../components/CreateErrorMessage";
+import ErrorMessage from "../components/ErrorMessage";
 import { useFormStatus } from "react-dom";
 import { SessionContext } from "../contexts/context";
 import { useNavigate, useSearchParams } from "react-router";
@@ -92,7 +92,7 @@ export default function CreatePage() {
                 className="flex flex-col justify-center items-start gap-5 w-2/3"
                 action={formAction}
             >
-                {state.error && <CreateErrorMessage message={state.error} />}
+                {state.error && <ErrorMessage message={state.error} />}
                 <div className="w-full flex flex-col gap-3">
                     <label htmlFor="title" className="font-bold">
                         제목
