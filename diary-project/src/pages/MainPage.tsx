@@ -28,6 +28,7 @@ export default function MainPage() {
                         className="input input-xl max-sm:w-full sm:w-3/4"
                         type="text"
                         name="title"
+                        maxLength={50}
                         placeholder="일기 제목 입력..."
                     />
                     <button

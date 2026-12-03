@@ -29,22 +29,27 @@ async function Submit(
         error,
         value: { title, content },
     });
+    if (!user) {
+        return fail("세션이 유효하지 않습니다.");
+    }
 
     if (!title.trim() || !content.trim()) {
         return fail("뭐라도 좀 쓰세요.");
     }
-    if (title.length > 30) {
-        return fail(
-            "당신의 노력은 인정합니다.\n하지만 저희는 이렇게까지 긴 제목을 바라지는 않았습니다.\n30자 이하로 작성하십시오.",
-        );
-    }
     if (content.length < 50) {
         return fail(
-            "당신의 일기는 너무 성의가 없습니다.\n50글자 이상으로 작성하십시오.",
+            "당신의 일기는 너무 성의가 없습니다. 50글자 이상으로 작성하십시오.",
         );
     }
-    if (!user) {
-        return fail("세션이 유효하지 않습니다.");
+    if (title.length > 50) {
+        return fail(
+            "당신의 노력은 인정합니다. 하지만 저희는 이렇게까지 긴 제목을 바라지는 않았습니다. 50자 이하로 작성하십시오.",
+        );
+    }
+    if (content.length > 1000) {
+        return fail(
+            "당신의 열정이 너무 과합니다. 이렇게까지 긴 일기는 태어나서 처음 봅니다. 1000자 이하로 작성하십시오.",
+        );
     }
 
     const query = await supabase
@@ -56,6 +61,9 @@ async function Submit(
 
     if (query.error || !query.data) {
         console.error(query.error);
+        if (query.error?.code === "22001") {
+            return fail("DB에서 당신의 너무 긴 일기를 거부했습니다.");
+        }
         return fail("알 수 없는 오류");
     }
 
@@ -102,7 +110,7 @@ export default function CreatePage() {
                         className="input w-full"
                         type="text"
                         name="title"
-                        maxLength={30}
+                        maxLength={50}
                         id="title"
                         defaultValue={state.value?.title}
                         placeholder="제목을 작성하세요..."
@@ -117,6 +125,7 @@ export default function CreatePage() {
                         className="resize-none textarea w-full"
                         rows={10}
                         name="content"
+                        maxLength={1000}
                         id="content"
                         defaultValue={state.value?.content}
                         placeholder="일기 내용을 작성하세요..."
