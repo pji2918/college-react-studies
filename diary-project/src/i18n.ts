@@ -8,7 +8,7 @@ i18n.use(Backend)
     .use(initReactI18next)
     .init({
         fallbackLng: "ko",
-        debug: true,
+        // debug: true,
         supportedLngs: ["ko", "en"],
         load: "languageOnly",
         interpolation: {

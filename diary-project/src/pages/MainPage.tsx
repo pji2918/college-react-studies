@@ -12,7 +12,7 @@ export default function MainPage() {
     if (ready && user) {
         return (
             <main className="flex flex-col gap-8 justify-center max-sm:items-center sm:items-start text-center h-full p-8">
-                <h1 className="sm:text-4xl font-bold text-justify">
+                <h1 className="text-3xl sm:text-4xl font-bold text-justify">
                     {currentHour <= 9
                         ? "좋은 아침이에요! 커피 한 잔과 함께 어제를 돌아보는 것은 어떨까요?"
                         : currentHour <= 14
@@ -44,13 +44,12 @@ export default function MainPage() {
         );
     } else {
         return (
-            <main className="flex flex-col gap-8 justify-center items-center text-center h-full">
+            <main className="flex flex-col gap-3 sm:gap-8 justify-center items-center text-center h-full">
                 <h1 className="text-5xl font-bold">{t("diary")}</h1>
-                <p className="text-balance md:max-w-lg">
+                <p className="text-balance md:max-w-lg max-sm:p-6">
                     {t("main_description")}
                 </p>
                 <Link to="/login" className="btn btn-primary btn-lg">
-                    {/* 로그인하여 일기 작성 시작하기 */}
                     {t("main_login_btn")}
                 </Link>
             </main>

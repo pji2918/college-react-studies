@@ -76,7 +76,7 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="flex items-center justify-center h-dvh bg-sky-100 dark:bg-sky-950">
+        <main className="flex items-center justify-center h-dvh bg-sky-100 dark:bg-blue-950">
             {/* 로그인 폼 */}
             <form
                 action={formAction}

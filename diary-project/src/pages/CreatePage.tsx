@@ -93,7 +93,7 @@ export default function CreatePage() {
     }, [navigate, state]);
 
     return (
-        <main className="flex flex-col justify-center items-center h-full gap-6">
+        <main className="flex flex-col justify-center-safe items-center h-full sm:p-10 gap-6">
             <h1 className="text-5xl font-bold">일기 쓰기</h1>
 
             <form

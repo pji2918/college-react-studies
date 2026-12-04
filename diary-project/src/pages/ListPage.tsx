@@ -31,7 +31,7 @@ export default function ListPage() {
     }, [ready, user]);
 
     return (
-        <main className="flex flex-col justify-center items-center h-full gap-6">
+        <main className="flex flex-col justify-center-safe items-center h-full sm:p-10 gap-6">
             <h1 className="text-5xl font-bold">일기 보기</h1>
 
             <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 w-3/4">
