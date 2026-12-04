@@ -1,0 +1,21 @@
+{
+    "diary": "Diary",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "register": "Sign up",
+    "email": "E-mail",
+    "password": "Password",
+    "account": "Account",
+    "read": "Read",
+    "write": "Write",
+    "loginpage_register_text": "No account?",
+    "registerpage_login_text": "Already have account?",
+    "main_login_btn": "Sign in to Getting started",
+    "main_description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt accusamus ipsa beatae facere! Ipsa obcaecati, quaerat excepturi quis neque necessitatibus nihil facilis aut sapiente illo adipisci eaque corrupti corporis voluptatem.",
+    "loginerror_null_field": "E-mail and password are required.",
+    "loginerror_invalid_credentials": "E-mail or password does not match.",
+    "loginerror_user_already_exists": "User is already exists.",
+    "loginerror_signup_disabled": "Sign-up is disabled now.",
+    "loginerror_unknown_error": "Unknown error.",
+    "loginpage_loading": "Loading..."
+}

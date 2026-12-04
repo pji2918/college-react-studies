@@ -5,6 +5,7 @@ import type { ErrorCode } from "@supabase/auth-js/src/lib/error-codes";
 import { SessionContext } from "../contexts/context";
 import LoginButton from "../components/LoginButton";
 import LoginErrorMessage from "../components/LoginErrorMessage";
+import { useTranslation } from "react-i18next";
 
 type PageType = "login" | "register";
 type FormState = {
@@ -62,9 +63,10 @@ async function handleSubmit(
 
 export default function LoginPage() {
     const [pageType, setPageType] = useState<PageType>("login");
-    const loginRegisterText = pageType === "login" ? "로그인" : "회원가입";
     const navigate = useNavigate();
     const { ready, user } = useContext(SessionContext);
+    const { t } = useTranslation();
+    const loginRegisterText = pageType === "login" ? t("login") : t("register");
 
     const [state, formAction] = useActionState(handleSubmit, {});
 
@@ -95,36 +97,38 @@ export default function LoginPage() {
                         name="email"
                         type="email"
                         className="input w-full"
-                        placeholder="이메일"
+                        placeholder={t("email")}
                         required
                     />
                     <input
                         name="password"
                         type="password"
                         className="input w-full"
-                        placeholder="비밀번호"
+                        placeholder={t("password")}
                         required
                     />
                     <LoginButton loginRegisterText={loginRegisterText} />
                     {/* pageType에 따라 자동으로 바뀌는 메시지 2 */}
                     {pageType === "login" ? (
                         <div>
-                            계정이 없으신가요?{" "}
+                            {t("loginpage_register_text")}
                             <span
                                 className="hover:cursor-pointer text-primary"
                                 onClick={() => setPageType("register")}
                             >
-                                회원가입
+                                &nbsp;
+                                {t("register")}
                             </span>
                         </div>
                     ) : (
                         <div>
-                            계정이 있으신가요?{" "}
+                            {t("registerpage_login_text")}
                             <span
                                 className="hover:cursor-pointer text-primary"
                                 onClick={() => setPageType("login")}
                             >
-                                로그인
+                                &nbsp;
+                                {t("login")}
                             </span>
                         </div>
                     )}

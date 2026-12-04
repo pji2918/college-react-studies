@@ -1,9 +1,11 @@
 import { useContext } from "react";
 import { SessionContext } from "../contexts/context";
 import { Link, useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 export default function MainPage() {
     const { ready, user } = useContext(SessionContext);
+    const { t } = useTranslation();
     const currentHour = Temporal.Now.zonedDateTimeISO().hour;
     const navigate = useNavigate();
 
@@ -43,16 +45,13 @@ export default function MainPage() {
     } else {
         return (
             <main className="flex flex-col gap-8 justify-center items-center text-center h-full">
-                <h1 className="text-5xl font-bold">일기</h1>
+                <h1 className="text-5xl font-bold">{t("diary")}</h1>
                 <p className="text-balance md:max-w-lg">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Incidunt accusamus ipsa beatae facere! Ipsa obcaecati,
-                    quaerat excepturi quis neque necessitatibus nihil facilis
-                    aut sapiente illo adipisci eaque corrupti corporis
-                    voluptatem.
+                    {t("main_description")}
                 </p>
                 <Link to="/login" className="btn btn-primary btn-lg">
-                    로그인하여 일기 작성 시작하기
+                    {/* 로그인하여 일기 작성 시작하기 */}
+                    {t("main_login_btn")}
                 </Link>
             </main>
         );

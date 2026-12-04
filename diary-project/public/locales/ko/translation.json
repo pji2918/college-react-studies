@@ -1,0 +1,21 @@
+{
+    "diary": "일기",
+    "login": "로그인",
+    "logout": "로그아웃",
+    "register": "회원가입",
+    "email": "이메일",
+    "password": "비밀번호",
+    "account": "계정",
+    "read": "보기",
+    "write": "작성",
+    "loginpage_register_text": "계정이 없으신가요?",
+    "registerpage_login_text": "계정이 있으신가요?",
+    "main_login_btn": "로그인하여 일기 작성 시작하기",
+    "main_description": "대통령은 조약을 체결·비준하고, 외교사절을 신임·접수 또는 파견하며, 선전포고와 강화를 한다. 군사법원의 조직·권한 및 재판관의 자격은 법률로 정한다. 국가는 건전한 소비행위를 계도하고 생산품의 품질향상을 촉구하기 위한 소비자보호운동을 법률이 정하는 바에 의하여 보장한다. 원장은 국회의 동의를 얻어 대통령이 임명하고, 그 임기는 4년으로 하며, 1차에 한하여 중임할 수 있다. 국군은 국가의 안전보장과 국토방위의 신성한 의무를 수행함을 사명으로 하며, 그 정치적 중립성은 준수된다. 지방의회의 조직·권한·의원선거와 지방자치단체의 장의 선임방법 기타 지방자치단체의 조직과 운영에 관한 사항은 법률로 정한다.",
+    "loginerror_null_field": "이메일과 비밀번호는 필수 필드입니다.",
+    "loginerror_invalid_credentials": "이메일 또는 비밀번호가 일치하지 않습니다.",
+    "loginerror_user_already_exists": "이미 존재하는 사용자입니다.",
+    "loginerror_signup_disabled": "지금은 신규 가입을 받지 않고 있습니다.",
+    "loginerror_unknown_error": "알 수 없는 오류가 발생했습니다.",
+    "loginpage_loading": "{{type}} 중..."
+}

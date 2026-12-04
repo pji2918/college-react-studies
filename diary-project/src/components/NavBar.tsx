@@ -1,16 +1,18 @@
 import { useContext } from "react";
 import { SessionContext } from "../contexts/context";
 import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 
 export default function NavBar() {
     const { ready, user } = useContext(SessionContext);
+    const { t } = useTranslation();
 
     return (
         <>
             <nav className="navbar bg-base-100 shadow-sm">
                 <div className="flex-1">
                     <Link to="/" className="btn btn-ghost text-xl">
-                        일기
+                        {t("diary")}
                     </Link>
                 </div>
                 <div className="flex-none">
@@ -18,10 +20,10 @@ export default function NavBar() {
                         {ready && user ? (
                             <>
                                 <li>
-                                    <Link to="/diaries">보기</Link>
+                                    <Link to="/diaries">{t("read")}</Link>
                                 </li>
                                 <li>
-                                    <Link to="/diary">작성</Link>
+                                    <Link to="/diary">{t("write")}</Link>
                                 </li>
                                 <li className="sm:min-w-64">
                                     <details>
@@ -30,13 +32,13 @@ export default function NavBar() {
                                                 {user.email}
                                             </span>
                                             <span className="sm:hidden">
-                                                계정
+                                                {t("account")}
                                             </span>
                                         </summary>
                                         <ul className="bg-base-100 rounded-t-none p-2 inset-e-0">
                                             <li>
                                                 <Link to="/logout">
-                                                    로그아웃
+                                                    {t("logout")}
                                                 </Link>
                                             </li>
                                         </ul>
@@ -45,7 +47,7 @@ export default function NavBar() {
                             </>
                         ) : (
                             <li>
-                                <Link to="/login">로그인</Link>
+                                <Link to="/login">{t("login")}</Link>
                             </li>
                         )}
                     </ul>
