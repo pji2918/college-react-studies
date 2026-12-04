@@ -94,6 +94,7 @@ export default function LoginPage() {
                     {/* 오류 상태가 truthy이면 오류 메시지 출력 */}
                     {state.error && <LoginErrorMessage error={state.error} />}
                     <input
+                        autoComplete="email"
                         name="email"
                         type="email"
                         className="input w-full"
@@ -101,6 +102,11 @@ export default function LoginPage() {
                         required
                     />
                     <input
+                        autoComplete={
+                            pageType === "login"
+                                ? "current-password"
+                                : "new-password"
+                        }
                         name="password"
                         type="password"
                         className="input w-full"
