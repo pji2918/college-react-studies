@@ -8,7 +8,7 @@ import "./i18n.ts";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        <Suspense fallback="loading">
+        <Suspense>
             <App />
         </Suspense>
     </StrictMode>,
