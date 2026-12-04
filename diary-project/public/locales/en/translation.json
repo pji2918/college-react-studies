@@ -11,7 +11,7 @@
     "loginpage_register_text": "No account?",
     "registerpage_login_text": "Already have account?",
     "main_login_btn": "Sign in to Getting started",
-    "main_description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt accusamus ipsa beatae facere! Ipsa obcaecati, quaerat excepturi quis neque necessitatibus nihil facilis aut sapiente illo adipisci eaque corrupti corporis voluptatem.",
+    "main_description": "When in the Course of human events, it becomes necessary for one people to dissolve the political bands which have connected them with another, and to assume among the powers of the earth, the separate and equal station to which the Laws of Nature and of Nature's God entitle them, a decent respect to the opinions of mankind requires that they should declare the causes which impel them to the separation.",
     "loginerror_null_field": "E-mail and password are required.",
     "loginerror_invalid_credentials": "E-mail or password does not match.",
     "loginerror_user_already_exists": "User is already exists.",
